@@ -1,0 +1,29 @@
+.section {
+  position: relative;
+  overflow: hidden;
+  padding: 65px 4%;
+  color: #f5f6eb;
+  background:
+    radial-gradient(circle at 20% 10%, rgba(117, 150, 108, .18), transparent 32%),
+    linear-gradient(115deg, #102c23, #1b4835 58%, #102e24);
+}
+.section::before { content: ""; position: absolute; inset: 0 auto 0 0; width: min(39%, 550px); background: url("/images/pngtree-geometric-islamic-ornament-vector-on-white-background-for-ramadan-vector-png-image_12614842.png") center / cover no-repeat; opacity: .055; -webkit-mask-image: linear-gradient(to right, #000, transparent); mask-image: linear-gradient(to right, #000, transparent); pointer-events: none; }
+.inner { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(310px, .85fr); align-items: center; gap: 6%; max-width: 1240px; margin: auto; }
+.content { max-width: 590px; }
+.kicker { color: #d5ba8b; font-size: 13px; font-weight: 800; }
+.content h2 { margin: 9px 0 12px; font-size: clamp(37px, 4.2vw, 56px); font-weight: 800; line-height: 1.25; }
+.content p { max-width: 560px; margin: 0; color: #c4d8c9; font-size: 16px; line-height: 2; }
+.category { display: inline-flex; align-items: center; gap: 12px; margin-top: 25px; color: #e1c99d; font-size: 14px; font-weight: 800; }
+.categoryLine { width: 31px; height: 2px; background: #d3b989; }
+.visual { position: relative; display: grid; place-items: center; min-height: 350px; }
+.orbit { position: absolute; width: 320px; height: 320px; border: 1px solid rgba(226, 236, 215, .15); border-radius: 50%; box-shadow: 0 0 0 45px rgba(226, 236, 215, .035), 0 0 0 90px rgba(226, 236, 215, .018); }
+.paperBack { position: absolute; width: 228px; height: 288px; border: 1px solid rgba(215, 233, 208, .35); border-radius: 8px; background: #63876a; transform: translate(-25px, 8px) rotate(-9deg); }
+.paper { position: relative; display: flex; flex-direction: column; width: 228px; height: 288px; padding: 22px; border: 1px solid #d8e0d2; border-radius: 8px; background: #faf9f1; color: #153f2d; box-shadow: 0 25px 60px rgba(0, 14, 7, .26); transform: rotate(5deg); }
+.paperTop { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 10px; border-bottom: 1px solid #dce5d9; color: #6d8974; font-size: 8px; font-weight: 800; }
+.paperTitle { margin-top: 29px; font-size: 30px; font-weight: 800; line-height: 1.4; }
+.paperLines { display: grid; gap: 7px; margin-top: 17px; }
+.paperLines i { height: 4px; border-radius: 4px; background: #dce5d9; }
+.paperLines i:nth-child(2) { width: 82%; }
+.paperLines i:nth-child(3) { width: 59%; }
+.paperFoot { margin-top: auto; color: #95734c; font-size: 11px; font-weight: 800; }
+@media (max-width: 700px) { .section { padding: 65px 5% 50px; } .inner { grid-template-columns: 1fr; gap: 7px; } .content p { font-size: 14px; } .visual { min-height: 315px; } .orbit { width: 260px; height: 260px; } .paperBack, .paper { width: 205px; height: 262px; } .paperTitle { font-size: 26px; } }

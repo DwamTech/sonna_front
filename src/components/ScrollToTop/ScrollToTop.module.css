@@ -1,0 +1,23 @@
+.button {
+  position: fixed;
+  z-index: 80;
+  bottom: 24px;
+  left: 24px;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid rgba(199, 226, 199, .32);
+  border-radius: 14px;
+  background: #0d402d;
+  color: #fff;
+  box-shadow: 0 12px 30px rgba(5, 36, 24, .25);
+  cursor: pointer;
+  transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+}
+.button:hover { transform: translateY(-4px); background: #16563b; box-shadow: 0 16px 32px rgba(5, 36, 24, .3); }
+.button svg { width: 22px; height: 22px; }
+@media (max-width: 600px) {
+  .button { bottom: 18px; left: 18px; width: 43px; height: 43px; border-radius: 12px; }
+}

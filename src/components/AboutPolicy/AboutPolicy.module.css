@@ -1,0 +1,14 @@
+.section { position: relative; overflow: hidden; padding: 90px 4% 100px; color: #f5f8ef; background: radial-gradient(circle at 8% 12%, rgba(71, 135, 85, .23), transparent 32%), linear-gradient(120deg, #09251d, #124330 62%, #0a2a21); }
+.section::before { content: ""; position: absolute; inset: 0 auto 0 0; width: min(40%, 550px); background: url("/images/pngtree-geometric-islamic-ornament-vector-on-white-background-for-ramadan-vector-png-image_12614842.png") center / cover no-repeat; opacity: .055; -webkit-mask-image: linear-gradient(to right, #000, transparent); mask-image: linear-gradient(to right, #000, transparent); pointer-events: none; }
+.inner { position: relative; display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 56px; max-width: 1240px; margin: auto; }
+.heading { position: sticky; top: 30px; align-self: start; }
+.kicker { color: #dec49a; font-size: 13px; font-weight: 800; }
+.heading h2 { margin: 6px 0 14px; font-size: clamp(36px, 4vw, 52px); }
+.heading p { margin: 0; color: #bfd7c6; font-size: 14px; line-height: 1.9; }
+.list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; margin: 0; padding: 0; list-style: none; }
+.list li { display: flex; gap: 17px; min-height: 120px; padding: 19px; border: 1px solid rgba(222, 237, 216, .2); border-radius: 15px; background: rgba(255, 255, 255, .045); }
+.list li:last-child { grid-column: 1 / -1; }
+.number { flex: 0 0 28px; color: #e0c89e; font-family: Georgia, serif; font-size: 18px; }
+.list p { margin: 0; color: #e2eee0; font-size: 14px; font-weight: 600; line-height: 1.9; }
+@media (max-width: 1000px) { .inner { grid-template-columns: 1fr; gap: 28px; } .heading { position: static; } .heading p { max-width: 600px; } }
+@media (max-width: 650px) { .section { padding: 70px 5% 78px; } .list { grid-template-columns: 1fr; } .list li { min-height: 0; padding: 16px; } .list p { font-size: 13px; } }

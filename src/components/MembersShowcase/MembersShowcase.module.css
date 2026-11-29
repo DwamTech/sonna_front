@@ -1,0 +1,28 @@
+.section {
+  position: relative;
+  overflow: hidden;
+  padding: 72px 4% 57px;
+  color: #f7f8ef;
+  background:
+    radial-gradient(ellipse at 88% 5%, rgba(68, 137, 88, .25), transparent 37%),
+    radial-gradient(ellipse at 4% 95%, rgba(163, 130, 76, .15), transparent 34%),
+    linear-gradient(115deg, #071e18 0%, #0b3528 48%, #164a34 100%);
+}
+.section::before { content: ""; position: absolute; inset: 0 auto 0 0; width: min(44%, 600px); background: url("/images/pngtree-geometric-islamic-ornament-vector-on-white-background-for-ramadan-vector-png-image_12614842.png") center / cover no-repeat; opacity: .09; -webkit-mask-image: linear-gradient(to right, #000, transparent); mask-image: linear-gradient(to right, #000, transparent); pointer-events: none; }
+.section::after { content: ""; position: absolute; inset: auto 0 0; height: 3px; background: linear-gradient(90deg, #ab8e63, #18563a, #ab8e63); opacity: .55; }
+.inner { position: relative; max-width: 1240px; margin: auto; }
+.heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 30px; margin-bottom: 25px; }
+.intro { max-width: 690px; }
+.kicker { display: inline-block; margin-bottom: 6px; color: #d8bf93; font-size: 13px; font-weight: 800; letter-spacing: .02em; }
+.heading h2 { margin: 0 0 5px; font-size: clamp(35px, 4.5vw, 56px); line-height: 1.32; font-weight: 800; }
+.heading h2 span { color: #dec59a; }
+.heading p { margin: 0; color: #bfd4c4; font-size: 15px; line-height: 1.9; }
+.headingAside { display: flex; align-items: center; gap: 12px; margin-bottom: 4px; padding: 4px 0 4px 24px; border-left: 1px solid rgba(220, 236, 212, .27); white-space: nowrap; }
+.headingAside strong { color: #dec59a; font-family: Georgia, serif; font-size: 50px; font-weight: 400; line-height: 1; }
+.headingAside span { color: #d3e4d4; font-size: 12px; font-weight: 800; line-height: 1.5; }
+.bottom { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: 19px; }
+.note { color: #afc8b6; font-size: 12px; }
+.more { display: inline-flex; align-items: center; gap: 16px; color: #f4f7ec; font-size: 13px; font-weight: 800; transition: color .2s ease; }
+.more:hover { color: #dec59a; }
+.more span { font-size: 21px; line-height: 1; }
+@media (max-width: 650px) { .section { padding: 55px 5% 47px; } .section::before { width: 85%; opacity: .08; } .heading { align-items: flex-start; margin-bottom: 18px; } .heading h2 { font-size: 37px; } .heading p { font-size: 13px; } .headingAside { display: none; } .bottom { margin-top: 17px; } .note { display: none; } }

@@ -1,0 +1,103 @@
+.card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #dce7dc;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 20px 55px rgba(9, 48, 35, .08);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.card:hover { transform: translateY(-5px); box-shadow: 0 28px 65px rgba(9, 48, 35, .14); }
+.stage {
+  position: relative;
+  padding: 17px 17px 14px;
+  background: radial-gradient(circle at 50% 10%, #fff 0, #f0f5ee 78%);
+}
+.stage::after {
+  content: "";
+  position: absolute;
+  right: 10%;
+  bottom: 14px;
+  left: 10%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #cbd9cc, transparent);
+}
+.monitor {
+  position: relative;
+  z-index: 1;
+  padding: 9px 9px 0;
+  border: 1px solid #254b3b;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #244b3b, #081f18 65%, #1a3c2e);
+  box-shadow: 0 13px 19px rgba(7, 39, 27, .19), inset 0 1px rgba(255, 255, 255, .13);
+}
+.display {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .19);
+  border-radius: 6px 6px 3px 3px;
+  background: #0a1b15;
+}
+.display iframe { display: block; width: 100%; height: 100%; border: 0; }
+.preview { position: relative; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: #183a2a; cursor: pointer; }
+.preview img { object-fit: cover; transition: transform .5s ease; }
+.preview:hover img { transform: scale(1.055); }
+.shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(3, 22, 16, .12), rgba(3, 22, 16, .42)); }
+.play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  transform: translate(-50%, -50%);
+  border: 1px solid rgba(255, 255, 255, .55);
+  border-radius: 50%;
+  background: #fff;
+  color: #0c3c2b;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, .24);
+  transition: transform .25s ease, background .25s ease;
+}
+.play svg { width: 27px; height: 27px; margin-left: 2px; }
+.preview:hover .play { transform: translate(-50%, -50%) scale(1.1); background: #e7f2e8; }
+.watch { position: absolute; right: 15px; bottom: 14px; padding: 5px 11px; border: 1px solid rgba(255, 255, 255, .5); border-radius: 6px; background: rgba(4, 31, 21, .74); color: #fff; font-size: 12px; font-weight: 700; }
+.monitorBar { height: 29px; display: flex; align-items: center; gap: 7px; padding: 0 4px; color: #c9ddcf; font-size: 10px; font-weight: 700; }
+.monitorMark { width: 7px; height: 7px; border: 1px solid #c9ddcf; border-radius: 50%; }
+.light { width: 5px; height: 5px; margin-right: auto; border-radius: 50%; background: #b9d494; box-shadow: 0 0 8px #b9d494; }
+.stand {
+  position: relative;
+  z-index: 0;
+  width: 18%;
+  height: 29px;
+  margin: -1px auto 0;
+  background: linear-gradient(90deg, #b1bfb5, #edf2e9 23%, #d5e0d4 63%, #91aa98);
+  clip-path: polygon(16% 0, 84% 0, 92% 100%, 8% 100%);
+  box-shadow: inset 0 4px 6px rgba(19, 49, 34, .12);
+}
+.base {
+  position: relative;
+  z-index: 1;
+  width: 33%;
+  height: 9px;
+  margin: 0 auto;
+  border: 1px solid #aebfaf;
+  border-radius: 55% 55% 5px 5px / 90% 90% 4px 4px;
+  background: linear-gradient(180deg, #f6f8f2, #a8bdac);
+  box-shadow: 0 5px 7px rgba(19, 53, 34, .16);
+}
+.details { padding: 20px 23px 23px; border-top: 1px solid #e4ece3; }
+.series { display: inline-flex; padding: 4px 10px; border-radius: 5px; background: #e8f1e9; color: #155239; font-size: 12px; font-weight: 800; }
+.details h3 { min-height: 63px; margin: 13px 0 15px; color: #10392b; font-size: 17px; line-height: 1.8; font-weight: 800; }
+.meta { display: flex; align-items: center; gap: 10px; padding-top: 13px; border-top: 1px solid #e8ede7; color: #79877b; font-size: 12px; font-weight: 700; }
+.line { width: 3px; height: 3px; border-radius: 50%; background: #aebdaf; }
+.meta a { margin-right: auto; color: #155239; white-space: nowrap; }
+.meta a:hover { text-decoration: underline; }
+@media (max-width: 650px) {
+  .stage { padding: 14px 14px 12px; }
+  .stand { height: 25px; }
+  .details { padding: 18px; }
+  .details h3 { min-height: 0; }
+  .play { width: 58px; height: 58px; }
+}

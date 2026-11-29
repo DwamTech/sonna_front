@@ -1,0 +1,25 @@
+.carousel { min-width: 0; }
+.track { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 42px) / 2.45); gap: 21px; overflow-x: auto; overflow-y: hidden; overscroll-behavior-inline: contain; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 0 0 12px; -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 100%); mask-image: linear-gradient(to right, transparent, #000 8%, #000 100%); }
+.track::-webkit-scrollbar { display: none; }
+.slide { min-width: 0; scroll-snap-align: start; }
+.card { position: relative; height: 100%; overflow: hidden; border: 1px solid rgba(226, 231, 211, .35); border-radius: 25px; background: #f5f6ee; box-shadow: 0 15px 40px rgba(0, 13, 8, .15); transition: transform .25s ease, box-shadow .25s ease; }
+.card:hover { transform: translateY(-5px); box-shadow: 0 22px 45px rgba(0, 13, 8, .25); }
+.index { position: absolute; z-index: 1; top: 17px; left: 19px; color: #8c9b87; font-family: Georgia, serif; font-size: 15px; }
+.logo { position: relative; height: 177px; margin: 10px; overflow: hidden; border: 1px solid #e7ecdf; border-radius: 19px; background: #fff; }
+.logo img { object-fit: contain; padding: 18px 25px; border-radius: 19px; }
+.caption { min-height: 76px; padding: 10px 25px 14px; border-top: 1px solid #e2e8dc; background: linear-gradient(125deg, #f6f8f1, #eaf0e6); }
+.caption>span { color: #66806a; font-size: 11px; font-weight: 800; }
+.caption h3 { margin: 2px 0 0; color: #123e2b; font-size: 17px; font-weight: 800; line-height: 1.6; }
+.controls { display: flex; align-items: center; justify-content: space-between; gap: 25px; margin-top: 8px; }
+.buttons { display: flex; gap: 10px; }
+.buttons button { display: grid; place-items: center; width: 47px; height: 47px; border: 1px solid rgba(226, 238, 220, .48); border-radius: 50%; background: rgba(255, 255, 255, .06); color: #f4f7ec; font: inherit; font-size: 23px; cursor: pointer; transition: background .2s ease, color .2s ease, opacity .2s ease; }
+.buttons button:hover:not(:disabled) { background: #e8eee0; color: #103b2a; }
+.buttons button:disabled { opacity: .35; cursor: default; }
+.buttons button:focus-visible { outline: 2px solid #d7bf92; outline-offset: 3px; }
+.buttons .playButton { margin-inline-start: 8px; border-color: rgba(222, 197, 154, .58); color: #dec59a; font-size: 16px; }
+.progressArea { display: flex; align-items: center; gap: 12px; min-width: 190px; color: #d8e9d8; font-family: Georgia, serif; font-size: 15px; direction: ltr; }
+.progress { width: 125px; height: 2px; overflow: hidden; background: rgba(218, 234, 213, .28); }
+.progress span { display: block; height: 100%; background: #dec59a; transition: width .2s ease; }
+@media (max-width: 900px) { .track { grid-auto-columns: 55%; } }
+@media (max-width: 650px) { .track { grid-auto-columns: 85%; gap: 14px; padding-bottom: 8px; } .logo { height: 155px; } .caption { min-height: 72px; padding: 9px 18px 12px; } .caption h3 { font-size: 15px; } .controls { margin-top: 8px; } .buttons button { width: 41px; height: 41px; font-size: 20px; } .progressArea { min-width: 150px; gap: 8px; font-size: 13px; } .progress { width: 95px; } }
+@media (prefers-reduced-motion: reduce) { .card, .progress span { transition: none; } }

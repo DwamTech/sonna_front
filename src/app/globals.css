@@ -1,0 +1,79 @@
+:root {
+  color-scheme: light;
+  --color-white: #ffffff;
+  --color-cream: #faf8f3;
+  --color-green: #104331;
+  --color-green-deep: #082d23;
+  --color-green-soft: #e1eee3;
+  --color-brown: #8b6549;
+  --color-brown-soft: #e5d7c5;
+  --color-text: #253b32;
+  --color-muted: #65766c;
+  --color-line: #e5e9e2;
+  --shadow-card: 0 24px 70px rgba(20, 62, 48, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--color-cream);
+  color: var(--color-text);
+  font-family: "Cairo", sans-serif;
+  font-size: 16px;
+}
+
+.subpageHero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.subpageHero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: url("/images/pngtree-geometric-islamic-ornament-vector-on-white-background-for-ramadan-vector-png-image_12614842.png") center / cover no-repeat;
+  opacity: .16;
+  mix-blend-mode: screen;
+  mask-image: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, .7) 25%, transparent 68%);
+}
+
+.subpageHero > * {
+  position: relative;
+  z-index: 1;
+}
+
+.subpageHeroLight::before {
+  opacity: .1;
+  mix-blend-mode: multiply;
+}
+
+button,
+a {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--color-brown);
+  outline-offset: 4px;
+}
+
+::selection {
+  background: var(--color-brown-soft);
+  color: var(--color-green-deep);
+}

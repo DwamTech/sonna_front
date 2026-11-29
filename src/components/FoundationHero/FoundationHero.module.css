@@ -1,0 +1,371 @@
+.hero {
+  position: relative;
+  min-height: 780px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 92% 72%, rgba(195, 214, 184, 0.35), transparent 35%),
+    #f8f7f1;
+  color: var(--color-green-deep);
+  isolation: isolate;
+}
+
+.ornament {
+  position: absolute;
+  top: 188px;
+  right: -145px;
+  z-index: 1;
+  width: min(35vw, 440px);
+  aspect-ratio: 1;
+  opacity: 0.22;
+  background: url("/images/pngtree-green-and-gold-islamic-decorative-border-png-image_18501530.webp") center / contain no-repeat;
+  filter: saturate(0.8);
+  pointer-events: none;
+  transform: rotate(-9deg);
+}
+
+.videoPanel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 0;
+  width: 63%;
+  overflow: hidden;
+  background: #0e3328 url("/images/madina-poster.jpg") center / cover no-repeat;
+}
+
+.video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: 48% center;
+  transform: scale(1.02);
+}
+
+.videoFade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(9, 40, 28, 0.22) 0%, transparent 48%, #f8f7f1 100%),
+    linear-gradient(0deg, rgba(5, 32, 24, 0.75), transparent 45%);
+}
+
+.videoCaption {
+  position: absolute;
+  bottom: 82px;
+  left: 7%;
+  padding-right: 18px;
+  border-right: 2px solid #e8c891;
+  color: #fff;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+}
+
+.videoCaption span {
+  display: block;
+  color: #f1ddb9;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.videoCaption strong {
+  display: block;
+  margin-top: 2px;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.inner {
+  position: relative;
+  z-index: 2;
+  width: min(100% - 9%, 1320px);
+  min-height: 780px;
+  margin: auto;
+  padding-top: 150px;
+  padding-bottom: 52px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.content {
+  width: min(55%, 690px);
+  margin-bottom: auto;
+  padding-top: 92px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--color-brown);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.eyebrow span {
+  width: 32px;
+  height: 2px;
+  background: var(--color-brown);
+}
+
+.content h1 {
+  margin: 21px 0 20px;
+  color: #092f24;
+  font-size: clamp(49px, 5.5vw, 80px);
+  font-weight: 800;
+  line-height: 1.28;
+  letter-spacing: -0.045em;
+}
+
+.content h1 span {
+  display: block;
+  margin-top: 5px;
+  color: #896b48;
+  font-size: 0.68em;
+  letter-spacing: -0.035em;
+}
+
+.content p {
+  max-width: 570px;
+  margin: 0;
+  color: #465d4c;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 2.05;
+}
+
+.actions {
+  margin-top: 30px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 23px;
+}
+
+.primary {
+  min-height: 52px;
+  padding: 10px 23px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  background: var(--color-green-deep);
+  box-shadow: 0 12px 25px rgba(17, 59, 48, 0.16);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 800;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.primary:hover {
+  background: var(--color-green);
+  transform: translateY(-3px);
+}
+
+.secondary {
+  padding: 6px 0;
+  border-bottom: 2px solid rgba(139, 101, 73, 0.5);
+  color: var(--color-green-deep);
+  font-size: 14px;
+  font-weight: 800;
+  transition: border-color 0.2s ease;
+}
+
+.secondary:hover {
+  border-color: var(--color-brown);
+}
+
+.footerNote {
+  width: fit-content;
+  max-width: 55%;
+  padding-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  border-top: 1px solid rgba(34, 83, 57, 0.18);
+  color: #5c715f;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.footerNote span + span::before {
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  margin-left: 13px;
+  border-radius: 50%;
+  background: var(--color-brown);
+  vertical-align: middle;
+  content: "";
+}
+
+@media (max-width: 1050px) {
+  .videoPanel {
+    width: 58%;
+  }
+
+  .content {
+    width: 60%;
+  }
+
+  .content h1 {
+    font-size: clamp(45px, 5vw, 65px);
+  }
+}
+
+@media (max-width: 800px) {
+  .hero,
+  .inner {
+    min-height: 870px;
+  }
+
+  .hero {
+    background: #f8f7f1;
+  }
+
+  .videoPanel {
+    top: 0;
+    bottom: auto;
+    width: 100%;
+    height: 430px;
+  }
+
+  .videoPanel::after {
+    position: absolute;
+    right: 0;
+    bottom: -1px;
+    left: 0;
+    height: 4px;
+    background: #f8f7f1;
+    content: "";
+  }
+
+  .ornament {
+    top: 390px;
+    right: -100px;
+    width: 330px;
+    opacity: 0.16;
+  }
+
+  .videoFade {
+    background: linear-gradient(0deg, #f8f7f1 0%, rgba(248, 247, 241, 0.72) 17%, transparent 54%), linear-gradient(0deg, rgba(8, 37, 27, 0.2), transparent 70%);
+  }
+
+  .videoCaption {
+    display: none;
+  }
+
+  .inner {
+    width: min(100% - 10%, 650px);
+    padding-top: 360px;
+    padding-bottom: 55px;
+    align-items: center;
+  }
+
+  .content {
+    width: 100%;
+    margin-inline: auto;
+    margin-bottom: 70px;
+    padding-top: 0;
+    text-align: center;
+  }
+
+  .eyebrow {
+    justify-content: center;
+  }
+
+  .content p {
+    margin-inline: auto;
+  }
+
+  .actions {
+    justify-content: center;
+  }
+
+  .content h1 {
+    font-size: clamp(48px, 7vw, 65px);
+  }
+
+  .footerNote {
+    max-width: 100%;
+    margin-inline: auto;
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+@media (max-width: 550px) {
+  .hero,
+  .inner {
+    min-height: 880px;
+  }
+
+  .videoPanel {
+    height: 360px;
+  }
+
+  .ornament {
+    top: 350px;
+    right: -110px;
+    width: 280px;
+    opacity: 0.13;
+  }
+
+  .inner {
+    width: calc(100% - 36px);
+    padding-top: 325px;
+    padding-bottom: 40px;
+  }
+
+  .eyebrow {
+    font-size: 11px;
+  }
+
+  .eyebrow span {
+    display: none;
+  }
+
+  .content {
+    margin-bottom: 45px;
+  }
+
+  .content h1 {
+    font-size: clamp(39px, 10vw, 53px);
+    line-height: 1.38;
+  }
+
+  .content p {
+    font-size: 15px;
+    line-height: 1.95;
+  }
+
+  .actions {
+    gap: 18px;
+  }
+
+  .primary,
+  .secondary {
+    font-size: 13px;
+  }
+
+  .footerNote {
+    gap: 7px 12px;
+    font-size: 10px;
+  }
+
+  .footerNote span + span::before {
+    margin-left: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .video {
+    display: none;
+  }
+
+  .primary,
+  .secondary {
+    transition: none;
+  }
+}

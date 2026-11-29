@@ -1,0 +1,46 @@
+.header{position:fixed;top:16px;right:16px;left:16px;z-index:50;max-width:1380px;margin-inline:auto}
+.inner{display:flex;align-items:stretch;gap:12px;min-height:82px}
+.brand,.nav,.mobileMenu summary{border:1px solid rgba(101,157,119,.3);box-shadow:0 16px 38px rgba(8,47,32,.2);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.brand{position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:10px;min-width:277px;padding:5px 12px 5px 16px;overflow:hidden;border-radius:18px;background:linear-gradient(115deg,rgba(245,253,246,.98),rgba(213,239,221,.97));color:#083b2b}
+.brand::before{position:absolute;inset:auto auto -58px -43px;z-index:-1;width:150px;height:150px;border:1px solid rgba(56,134,82,.18);border-radius:50%;box-shadow:0 0 0 16px rgba(56,134,82,.045),0 0 0 34px rgba(56,134,82,.035);content:""}
+.logoFrame{display:grid;width:70px;height:70px;flex:0 0 70px;place-items:center}
+.logo{display:block;width:70px;height:70px;object-fit:contain}
+.brandText{display:flex;flex-direction:column;white-space:nowrap;line-height:1.28}
+.brandText strong{font-size:18px;font-weight:800}
+.brandText small{margin-top:3px;color:#3d8060;font-size:15px;font-weight:700}
+.nav{position:relative;display:flex;flex:1;align-items:center;justify-content:space-evenly;gap:1px;min-width:0;padding:10px;overflow:hidden;border-radius:18px;background:linear-gradient(110deg,rgba(4,39,29,.99),rgba(8,61,43,.99) 55%,rgba(3,35,27,.99))}
+.nav::before{position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,transparent,rgba(174,232,186,.8),transparent);content:""}
+.nav a{position:relative;display:inline-flex;min-height:46px;align-items:center;justify-content:center;gap:6px;padding:8px 7px;border-radius:11px;color:#ecf8ed;font-size:13px;font-weight:700;white-space:nowrap;transition:background .2s ease,color .2s ease,transform .2s ease}
+.navIcon{display:block;width:17px;height:17px;flex:0 0 17px;opacity:.82}
+.nav a[aria-current="page"] .navIcon,.nav a:hover .navIcon{opacity:1}
+.nav a:hover,.nav a:focus-visible{background:rgba(233,255,237,.12);color:#fff;transform:translateY(-2px)}
+.nav a[aria-current="page"]{background:linear-gradient(135deg,#d2efd7,#95d1a5);box-shadow:0 5px 15px rgba(4,43,27,.22);color:#073b2a}
+.mobileMenu{display:none}
+@media(max-width:1280px){
+  .header{max-width:1000px}
+  .inner{justify-content:space-between}
+  .nav{display:none}
+  .mobileMenu{position:relative;display:flex}
+  .mobileMenu summary{display:flex;min-width:126px;align-items:center;justify-content:center;gap:12px;padding:0 16px;border-radius:18px;background:linear-gradient(125deg,#0d5139,#062f25);color:#f0fbf1;cursor:pointer;list-style:none;font-size:14px;font-weight:800}
+  .mobileMenu summary::-webkit-details-marker{display:none}
+  .menuIcon{display:grid;width:20px;gap:6px}
+  .menuIcon i{width:100%;height:2px;border-radius:2px;background:#d7f3dd;transition:transform .2s ease}
+  .mobileMenu[open] .menuIcon i:first-child{transform:translateY(4px) rotate(45deg)}
+  .mobileMenu[open] .menuIcon i:last-child{transform:translateY(-4px) rotate(-45deg)}
+  .mobileMenu nav{position:absolute;top:calc(100% + 12px);left:0;display:grid;gap:3px;width:min(320px,calc(100vw - 32px));max-height:min(70vh,500px);padding:10px;overflow-y:auto;border:1px solid #a8d5b7;border-radius:16px;background:linear-gradient(145deg,#f4fcf5,#dcefe1);box-shadow:0 23px 48px rgba(9,46,32,.22)}
+  .mobileMenu nav a{display:flex;align-items:center;gap:11px;padding:10px 13px;border-radius:9px;color:#124a35;font-size:14px;font-weight:700}
+  .mobileMenu nav .navIcon{width:19px;height:19px;flex-basis:19px;color:#26744c}
+  .mobileMenu nav a:hover,.mobileMenu nav a:focus-visible{background:#cbead3}
+  .mobileMenu nav a[aria-current="page"]{background:#acdcbc}
+}
+@media(max-width:560px){
+  .header{top:10px;right:10px;left:10px}
+  .inner{min-height:68px;gap:8px}
+  .brand{min-width:0;gap:5px;padding:4px 10px 4px 6px;border-radius:14px}
+  .logoFrame,.logo{width:58px;height:58px}
+  .logoFrame{flex-basis:58px}
+  .brandText strong{font-size:14px}
+  .brandText small{font-size:12px}
+  .mobileMenu summary{min-width:54px;padding:0 14px;border-radius:14px}
+  .menuLabel{display:none}
+}
