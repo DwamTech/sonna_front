@@ -47,6 +47,7 @@
   font-weight: 800;
   line-height: 1.22;
 }
+.intro h2 span { display: block; }
 
 .intro p {
   max-width: 330px;
@@ -214,7 +215,8 @@
 
 @media (max-width: 950px) {
   .inner { grid-template-columns: 1fr; gap: 35px; }
-  .intro h2 br { display: none; }
+  .intro h2 span { display: inline; }
+  .intro h2 span + span { margin-inline-start: .22em; }
   .intro p { max-width: 650px; }
   .count { max-width: 320px; margin: 20px 0; }
 }
