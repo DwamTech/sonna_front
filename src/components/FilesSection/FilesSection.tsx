@@ -8,7 +8,7 @@ export function FilesSection() {
       <div className={styles.inner}>
         <div className={styles.intro}>
           <span className={styles.kicker}>02 / مكتبة الهيئة</span>
-          <h2 id="files-title"><span>ملفات</span><span>وتقارير</span></h2>
+          <h2 id="files-title">ملفات وتقارير</h2>
           {/* <div className={styles.count}>
             <strong>{fileItems.length.toString().padStart(2, "0")}</strong>
             <span>ملفًا في الأرشيف</span>
