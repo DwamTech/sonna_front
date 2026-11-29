@@ -10,6 +10,10 @@ import { ScrollToTop } from "@/components/ScrollToTop/ScrollToTop";
 export const metadata: Metadata = {
   title: "الهيئة العالمية للسنة النبوية",
   description: "موقع الهيئة العالمية للسنة النبوية: أخبار الهيئة، الملفات والتقارير، الكتب والإصدارات، والمرئيات.",
+  icons: {
+    icon: { url: "/images/logo.png", type: "image/png" },
+    apple: { url: "/images/logo.png", type: "image/png" },
+  },
 };
 
 export default function RootLayout({

@@ -21,6 +21,33 @@ html {
   scroll-behavior: smooth;
 }
 
+@supports (-moz-appearance: none) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: #28704a #e4eee3;
+  }
+}
+
+html::-webkit-scrollbar {
+  width: 12px;
+}
+
+html::-webkit-scrollbar-track {
+  background: linear-gradient(180deg, #f4f7ee, #dce9dc);
+  border-inline-start: 1px solid rgba(18, 67, 43, .12);
+}
+
+html::-webkit-scrollbar-thumb {
+  border: 3px solid #e4eee3;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #195d3e, #2f8655);
+}
+
+html::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #0b3c2b, #1c6943);
+}
+
+
 body {
   margin: 0;
   background: var(--color-cream);
