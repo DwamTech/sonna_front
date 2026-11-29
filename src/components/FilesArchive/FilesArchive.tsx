@@ -10,7 +10,6 @@ export function FilesArchive() {
           <Link href="/" className={styles.breadcrumb}>الرئيسية <span aria-hidden="true">/</span> ملفات وتقارير</Link>
           <span className={styles.kicker}>مكتبة الهيئة</span>
           <h1>ملفات وتقارير</h1>
-          <p>الوثائق والدراسات والتقارير المنشورة في أرشيف الهيئة، متاحة هنا بصيغة PDF.</p>
         </div>
       </header>
 

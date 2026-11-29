@@ -13,7 +13,6 @@ export function VideosArchive() {
           <Link href="/" className={styles.breadcrumb}>الرئيسية <span aria-hidden="true">/</span> المرئيات</Link>
           <span className={styles.kicker}>المكتبة المرئية</span>
           <h1>المرئيات</h1>
-          <p>شاهد المواد المرئية المنشورة في أرشيف الهيئة العالمية للسنة النبوية.</p>
           <span className={styles.count}>{videoItems.length} مرئية</span>
         </div>
       </header>

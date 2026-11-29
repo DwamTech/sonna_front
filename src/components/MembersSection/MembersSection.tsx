@@ -11,7 +11,6 @@ export function MembersSection() {
           <Link href="/" className={styles.breadcrumb}>الرئيسية <span aria-hidden="true">/</span> المنظمات الأعضاء</Link>
           <span className={styles.kicker}>شبكة الهيئة</span>
           <h1 id="members-title">المنظمات الأعضاء</h1>
-          <p>شعارات الجهات الأعضاء المنشورة على موقع الهيئة العالمية للسنة النبوية.</p>
         </div>
       </header>
       <div className={styles.content}>

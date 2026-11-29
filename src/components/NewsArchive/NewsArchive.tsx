@@ -9,9 +9,8 @@ export function NewsArchive() {
       <header className={`${styles.intro} subpageHero`}>
         <div className={styles.inner}>
           <Link href="/" className={styles.breadcrumb}>الرئيسية <span aria-hidden="true">/</span> أخبار الهيئة</Link>
-          <span className={styles.kicker}>أرشيف الهيئة</span>
+          <span className={styles.kicker}>الهيئة العالمية للسنة النبوية</span>
           <h1>أخبار الهيئة</h1>
-          <p>أخبار الأنشطة والمبادرات المنشورة في أرشيف الهيئة العالمية للسنة النبوية.</p>
         </div>
       </header>
       <div className={styles.content}>
