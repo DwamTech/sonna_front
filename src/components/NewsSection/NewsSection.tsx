@@ -11,7 +11,7 @@ export function NewsSection() {
       <div className={styles.inner}>
         <div className={styles.heading}>
           <div>
-            <span className={styles.kicker}>01 / من أخبار الهيئة</span>
+            <span className={styles.kicker}>٠١ / من أخبار الهيئة</span>
             <h2 id="news-title">أخبار الهيئة</h2>
           </div>
           <div className={styles.headingSide}>

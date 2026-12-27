@@ -14,7 +14,7 @@ export function NewsArchive() {
         </div>
       </header>
       <div className={styles.content}>
-        <div className={styles.topline}><h2>جميع الأخبار</h2><span>04 أخبار</span></div>
+        <div className={styles.topline}><h2>جميع الأخبار</h2><span>٠٤ أخبار</span></div>
         <div className={styles.grid}>
           {newsItems.map((item) => (
             <Link className={styles.card} href={`/news/${item.slug}`} key={item.slug}>

@@ -1,3 +1,4 @@
+import { toArabicDigits } from "@/lib/digits";
 import Link from "next/link";
 import { memberItems } from "@/data/content";
 import { MemberCard } from "@/components/MemberCard/MemberCard";
@@ -14,7 +15,7 @@ export function MembersSection() {
         </div>
       </header>
       <div className={styles.content}>
-        <div className={styles.topline}><h2>الجهات الأعضاء</h2><span>{memberItems.length} جهات</span></div>
+        <div className={styles.topline}><h2>الجهات الأعضاء</h2><span>{toArabicDigits(memberItems.length)} جهات</span></div>
         <div className={styles.grid}>{memberItems.map((member, index) => <MemberCard key={member.image} {...member} index={index} />)}</div>
       </div>
     </section>

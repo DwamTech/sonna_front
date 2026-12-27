@@ -9,7 +9,7 @@ export function AboutStructure() {
   return (
     <section className={styles.section} aria-labelledby="structure-title">
       <div className={styles.inner}>
-        <div className={styles.heading}><span className={styles.kicker}>03 / التنظيم الإداري</span><h2 id="structure-title">الهيكل الإداري</h2></div>
+        <div className={styles.heading}><span className={styles.kicker}>٠٣ / التنظيم الإداري</span><h2 id="structure-title">الهيكل الإداري</h2></div>
         <div className={styles.chart}>
           <div className={styles.chair}>رئيس مجلس الأمناء</div>
           <div className={styles.vice}>نائب الرئيس</div>

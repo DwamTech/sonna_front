@@ -8,7 +8,7 @@
 .list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; margin: 0; padding: 0; list-style: none; }
 .list li { display: flex; gap: 17px; min-height: 120px; padding: 19px; border: 1px solid rgba(222, 237, 216, .2); border-radius: 15px; background: rgba(255, 255, 255, .045); }
 .list li:last-child { grid-column: 1 / -1; }
-.number { flex: 0 0 28px; color: #e0c89e; font-family: Georgia, serif; font-size: 18px; }
+.number { flex: 0 0 28px; color: #e0c89e; font-family: "Cairo", sans-serif; font-size: 18px; }
 .list p { margin: 0; color: #e2eee0; font-size: 14px; font-weight: 600; line-height: 1.9; }
 @media (max-width: 1000px) { .inner { grid-template-columns: 1fr; gap: 28px; } .heading { position: static; } .heading p { max-width: 600px; } }
 @media (max-width: 650px) { .section { padding: 70px 5% 78px; } .list { grid-template-columns: 1fr; } .list li { min-height: 0; padding: 16px; } .list p { font-size: 13px; } }

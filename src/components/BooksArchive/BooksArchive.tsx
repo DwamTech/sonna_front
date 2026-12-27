@@ -1,3 +1,4 @@
+import { toArabicDigits } from "@/lib/digits";
 import Image from "next/image";
 import Link from "next/link";
 import { bookItems } from "@/data/content";
@@ -16,7 +17,7 @@ export function BooksArchive() {
       </header>
 
       <div className={styles.content}>
-        <div className={styles.topline}><h2>جميع الإصدارات</h2><span>{bookItems.length} إصدارًا</span></div>
+        <div className={styles.topline}><h2>جميع الإصدارات</h2><span>{toArabicDigits(bookItems.length)} إصدارًا</span></div>
         <div className={styles.grid}>
           {bookItems.map((book) => (
             <a className={styles.book} href={book.href} target="_blank" rel="noopener noreferrer" key={book.href}>

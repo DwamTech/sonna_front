@@ -1,103 +1,137 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
 import { memberItems } from "@/data/content";
+import { toArabicDigits } from "@/lib/digits";
 import styles from "./MembersCarousel.module.css";
 
+const total = memberItems.length;
+const half = Math.floor(total / 2);
+
+/* بُعد البطاقة عن البطاقة الوسطى، بسلايدر دائري بلا نهاية */
+const offsetFrom = (index: number, active: number) => ((index - active + total + half) % total) - half;
+
+function ArrowButton({ label, chevron, className, onClick }: { label: string; chevron: string; className: string; onClick: () => void }) {
+  return (
+    <button type="button" className={`${styles.arrow} ${className}`} onClick={onClick} aria-label={label}>
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <path className={styles.star} d="M45.2 24 39 30.2V39h-8.8L24 45.2 17.8 39H9v-8.8L2.8 24 9 17.8V9h8.8L24 2.8 30.2 9H39v8.8Z" />
+        <path className={styles.chevron} d={chevron} />
+      </svg>
+    </button>
+  );
+}
+
 export function MembersCarousel() {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const touchTimeoutRef = useRef<number | undefined>(undefined);
-  const [position, setPosition] = useState({ active: 0, progress: 0, atStart: true, atEnd: false });
+  const [{ active, previous }, setSlide] = useState({ active: 0, previous: 0 });
   const [isPlaying, setIsPlaying] = useState(true);
-  const [isHovered, setIsHovered] = useState(false);
-  const [isFocused, setIsFocused] = useState(false);
-  const [isTouching, setIsTouching] = useState(false);
-
-  const updatePosition = useCallback(() => {
-    const track = trackRef.current;
-    if (!track) return;
-    const distance = Math.max(0, track.scrollWidth - track.clientWidth);
-    const traveled = Math.min(distance, Math.abs(track.scrollLeft));
-    const trackRight = track.getBoundingClientRect().right;
-    let active = 0;
-    let nearest = Infinity;
-    Array.from(track.children).forEach((slide, index) => {
-      const gap = Math.abs(slide.getBoundingClientRect().right - trackRight);
-      if (gap < nearest) { nearest = gap; active = index; }
-    });
-    setPosition({ active, progress: distance ? traveled / distance : 1, atStart: traveled < 2, atEnd: distance - traveled < 2 });
-  }, []);
-
-  useEffect(() => {
-    const track = trackRef.current;
-    if (!track) return;
-    updatePosition();
-    track.addEventListener("scroll", updatePosition, { passive: true });
-    const observer = new ResizeObserver(updatePosition);
-    observer.observe(track);
-    return () => { track.removeEventListener("scroll", updatePosition); observer.disconnect(); };
-  }, [updatePosition]);
+  const [isHeld, setIsHeld] = useState(false);
+  const dragStart = useRef<number | null>(null);
+  const dragged = useRef(false);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) setIsPlaying(false);
-    return () => window.clearTimeout(touchTimeoutRef.current);
   }, []);
 
-  useEffect(() => {
-    if (!isPlaying || isHovered || isFocused || isTouching) return;
-    const timer = window.setInterval(() => {
-      const track = trackRef.current;
-      const first = track?.firstElementChild as HTMLElement | null;
-      if (!track || !first) return;
-      const distance = track.scrollWidth - track.clientWidth;
-      if (distance - Math.abs(track.scrollLeft) < 2) {
-        track.scrollTo({ left: 0, behavior: "smooth" });
-      } else {
-        const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
-        track.scrollBy({ left: -(first.getBoundingClientRect().width + gap), behavior: "smooth" });
-      }
-    }, 4500);
-    return () => window.clearInterval(timer);
-  }, [isPlaying, isHovered, isFocused, isTouching]);
+  const goTo = (index: number) => setSlide((slide) => ({ active: (index + total) % total, previous: slide.active }));
+  const move = (step: number) => setSlide((slide) => ({ active: (slide.active + step + total) % total, previous: slide.active }));
 
-  function finishTouch() {
-    window.clearTimeout(touchTimeoutRef.current);
-    touchTimeoutRef.current = window.setTimeout(() => setIsTouching(false), 3000);
+  function handleKeyDown(event: KeyboardEvent) {
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    event.preventDefault();
+    move(event.key === "ArrowLeft" ? 1 : -1);
   }
 
-  function move(direction: -1 | 1) {
-    const track = trackRef.current;
-    const first = track?.firstElementChild as HTMLElement | null;
-    if (!track || !first) return;
-    const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
-    track.scrollBy({ left: direction * -(first.getBoundingClientRect().width + gap), behavior: "smooth" });
+  function handlePointerDown(event: PointerEvent) {
+    dragStart.current = event.clientX;
+    dragged.current = false;
+    if (event.pointerType !== "mouse") setIsHeld(true);
+  }
+
+  function handlePointerUp(event: PointerEvent) {
+    if (event.pointerType !== "mouse") setIsHeld(false);
+    if (dragStart.current === null) return;
+    const distance = event.clientX - dragStart.current;
+    dragStart.current = null;
+    if (Math.abs(distance) < 40) return;
+    dragged.current = true;
+    move(distance > 0 ? 1 : -1);
   }
 
   return (
-    <div className={styles.carousel} role="region" aria-roledescription="carousel" aria-label="شعارات المنظمات الأعضاء" onMouseEnter={() => setIsHovered(true)} onMouseLeave={() => setIsHovered(false)} onFocusCapture={() => setIsFocused(true)} onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setIsFocused(false); }}>
-      <div className={styles.track} ref={trackRef} onTouchStart={() => { window.clearTimeout(touchTimeoutRef.current); setIsTouching(true); }} onTouchEnd={finishTouch} onTouchCancel={finishTouch}>
-        {memberItems.map((member, index) => (
-          <div className={styles.slide} key={member.image} role="group" aria-roledescription="slide" aria-label={`${index + 1} من ${memberItems.length}`}>
-            <article className={styles.card}>
-              <span className={styles.index} aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
-              <div className={styles.logo}><Image src={member.image} alt={`شعار ${member.name}`} fill sizes="(max-width: 650px) 80vw, (max-width: 900px) 55vw, 34vw" /></div>
-              <div className={styles.caption}><span>من المنظمات الأعضاء</span><h3>{member.name}</h3></div>
-            </article>
-          </div>
-        ))}
+    <div
+      className={`${styles.carousel} ${isHeld ? styles.held : ""}`}
+      role="region"
+      aria-roledescription="carousel"
+      aria-label="شعارات المنظمات الأعضاء"
+      onKeyDown={handleKeyDown}
+      onPointerEnter={(event) => event.pointerType === "mouse" && setIsHeld(true)}
+      onPointerLeave={() => setIsHeld(false)}
+      onFocus={(event) => event.target.matches(":focus-visible") && setIsHeld(true)}
+      onBlur={() => setIsHeld(false)}
+    >
+      <div className={styles.viewport}>
+        <div
+          className={styles.stage}
+          onPointerDown={handlePointerDown}
+          onPointerUp={handlePointerUp}
+          onPointerCancel={() => { dragStart.current = null; setIsHeld(false); }}
+        >
+          {memberItems.map((member, index) => {
+            const offset = offsetFrom(index, active);
+            const depth = Math.abs(offset);
+            // البطاقة التي تنتقل من طرف لآخر تقفز دون أن تعبر أمام البقية
+            const jumped = Math.abs(offset - offsetFrom(index, previous)) > half;
+            return (
+              <div
+                className={`${styles.slide} ${offset === 0 ? styles.current : ""} ${depth > 2 ? styles.away : ""} ${jumped ? styles.jumped : ""}`}
+                key={member.image}
+                style={{ "--offset": offset, "--depth": depth, zIndex: total - depth } as CSSProperties}
+                role="group"
+                aria-roledescription="slide"
+                aria-label={`${toArabicDigits(index + 1)} من ${toArabicDigits(total)}`}
+                aria-hidden={depth > 2}
+                onClick={() => { if (!dragged.current) goTo(index); }}
+              >
+                <article className={styles.card}>
+                  <span className={styles.ornament} aria-hidden="true" />
+                  <div className={styles.logo} style={{ background: member.background }}>
+                    <Image src={member.image} alt={`شعار ${member.name}`} fill sizes="190px" draggable={false} />
+                  </div>
+                  <h3>{member.name}</h3>
+                </article>
+              </div>
+            );
+          })}
+        </div>
+        <ArrowButton label="المنظمة السابقة" chevron="M21 17l7 7-7 7" className={styles.previous} onClick={() => move(-1)} />
+        <ArrowButton label="المنظمة التالية" chevron="M27 17l-7 7 7 7" className={styles.next} onClick={() => move(1)} />
       </div>
-      <div className={styles.controls}>
-        <div className={styles.buttons}>
-          <button type="button" onClick={() => move(-1)} disabled={position.atStart} aria-label="المنظمة السابقة">→</button>
-          <button type="button" onClick={() => move(1)} disabled={position.atEnd} aria-label="المنظمة التالية">←</button>
-          <button type="button" className={styles.playButton} onClick={() => setIsPlaying((value) => !value)} aria-label={isPlaying ? "إيقاف الحركة التلقائية" : "تشغيل الحركة التلقائية"} aria-pressed={!isPlaying}><span aria-hidden="true">{isPlaying ? "Ⅱ" : "▶"}</span></button>
-        </div>
-        <div className={styles.progressArea} aria-label={`العنصر ${position.active + 1} من ${memberItems.length}`}>
-          <span>{String(position.active + 1).padStart(2, "0")}</span>
-          <div className={styles.progress}><span style={{ width: `${Math.max(12, position.progress * 100)}%` }} /></div>
-          <span>{String(memberItems.length).padStart(2, "0")}</span>
-        </div>
+
+      <div className={styles.pagination}>
+        {memberItems.map((member, index) => (
+          <button
+            type="button"
+            key={member.image}
+            className={styles.dot}
+            onClick={() => goTo(index)}
+            aria-label={member.name}
+            aria-current={index === active}
+          >
+            {index === active && isPlaying && <span className={styles.progress} onAnimationEnd={() => move(1)} />}
+          </button>
+        ))}
+        <button
+          type="button"
+          className={styles.play}
+          onClick={() => setIsPlaying((playing) => !playing)}
+          aria-label={isPlaying ? "إيقاف الحركة التلقائية" : "تشغيل الحركة التلقائية"}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+            <path d={isPlaying ? "M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" : "M8 5v14l11-7z"} />
+          </svg>
+        </button>
       </div>
     </div>
   );

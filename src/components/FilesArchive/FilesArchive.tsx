@@ -1,3 +1,4 @@
+import { toArabicDigits } from "@/lib/digits";
 import Link from "next/link";
 import { fileItems } from "@/data/content";
 import styles from "./FilesArchive.module.css";
@@ -14,7 +15,7 @@ export function FilesArchive() {
       </header>
 
       <div className={styles.content}>
-        <div className={styles.topline}><h2>تصفح الملفات</h2><span>{fileItems.length} ملفًا</span></div>
+        <div className={styles.topline}><h2>تصفح الملفات</h2><span>{toArabicDigits(fileItems.length)} ملفًا</span></div>
         <div className={styles.grid}>
           {fileItems.map((file) => (
             <a className={styles.card} href={file.href} target="_blank" rel="noopener noreferrer" key={file.href}>

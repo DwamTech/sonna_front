@@ -1,3 +1,4 @@
+import { toArabicDigits } from "@/lib/digits";
 import Image from "next/image";
 import styles from "./MemberCard.module.css";
 
@@ -9,7 +10,7 @@ export function MemberCard({ name, image, index }: { name: string; image: string
       </div>
       <div className={styles.caption}>
         <div><span>من المنظمات الأعضاء</span><h3>{name}</h3></div>
-        <span className={styles.number} aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+        <span className={styles.number} aria-hidden="true">{toArabicDigits(String(index + 1).padStart(2, "0"))}</span>
       </div>
     </article>
   );

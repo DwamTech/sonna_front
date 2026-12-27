@@ -1,3 +1,4 @@
+import { toArabicDigits } from "@/lib/digits";
 import Image from "next/image";
 import Link from "next/link";
 import { bookItems } from "@/data/content";
@@ -9,7 +10,7 @@ export function BooksSection() {
       <div className={styles.inner}>
         <div className={styles.heading}>
           <div>
-            <span className={styles.kicker}>03 / مكتبة الإصدارات</span>
+            <span className={styles.kicker}>٠٣ / مكتبة الإصدارات</span>
             <h2 id="books-title">كتب وإصدارات</h2>
             {/* <p>مختارات من مؤلفات الهيئة، بأغلفتها الأصلية ونسخها المتاحة للقراءة.</p> */}
           </div>
@@ -20,7 +21,7 @@ export function BooksSection() {
           {bookItems.slice(0, 4).map((book, index) => (
             <a className={styles.book} href={book.href} target="_blank" rel="noopener noreferrer" key={book.href}>
               <div className={styles.coverStage}>
-                <span className={styles.bookIndex}>0{index + 1}</span>
+                <span className={styles.bookIndex}>{toArabicDigits(`0${index + 1}`)}</span>
                 <Image src={book.image} alt={`غلاف كتاب ${book.title}`} fill sizes="(max-width: 600px) 70vw, (max-width: 900px) 45vw, 25vw" />
               </div>
               <div className={styles.bookInfo}>

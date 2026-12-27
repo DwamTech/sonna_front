@@ -1,4 +1,6 @@
-export const newsItems = [
+import { toArabicDigits } from "@/lib/digits";
+
+const newsSource = [
   {
     slug: "senegal-ashura",
     title: "أبو ناصر عبد الله يناقش في برنامج تلفزيوني بالسنغال أحكام عاشوراء وتصحيح المفاهيم الخاطئة",
@@ -54,7 +56,15 @@ export const newsItems = [
   },
 ] as const;
 
-export const fileItems = [
+export const newsItems = newsSource.map((item) => ({
+  ...item,
+  title: toArabicDigits(item.title),
+  date: toArabicDigits(item.date),
+  excerpt: toArabicDigits(item.excerpt),
+  body: item.body.map(toArabicDigits),
+}));
+
+const fileSource = [
   { title: "نحو رؤية استراتيجية 2", date: "28 أغسطس 2024", type: "دراسة", href: "/files/report-2200.pdf", size: "627 كيلوبايت" },
   { title: "تقرير إعلامية الهيئة", date: "28 أغسطس 2024", type: "تقرير", href: "/files/report-2210.pdf", size: "1.5 ميجابايت" },
   { title: "قراءة في استراتيجية نشر التشيع والدور الوظيفي لإيران في الاستراتيجية الأمريكية 3", date: "28 أغسطس 2024", type: "دراسة", href: "/files/report-2170.pdf", size: "1.8 ميجابايت" },
@@ -69,6 +79,13 @@ export const fileItems = [
   { title: "تقرير الهيئة لعام 2015", date: "28 أغسطس 2024", type: "تقرير", href: "/files/report-2202.pdf", size: "9.6 ميجابايت" },
   { title: "تقرير الهيئة لعام 2012", date: "28 أغسطس 2024", type: "تقرير", href: "/files/report-2198.pdf", size: "22.8 ميجابايت" },
 ] as const;
+
+export const fileItems = fileSource.map((item) => ({
+  ...item,
+  title: toArabicDigits(item.title),
+  date: toArabicDigits(item.date),
+  size: toArabicDigits(item.size),
+}));
 
 export const bookItems = [
   { title: "جواهر الخطابة", image: "/images/book-1644.png", href: "/books/book-1617.pdf" },
@@ -111,15 +128,15 @@ export const videoItems = [
   { id: 2126, title: "عمائم الإرهاب – الحلقة 11", youtubeId: "xG5LH21EabQ", series: "عمائم الإرهاب" },
   { id: 2127, title: "عمائم الإرهاب – الحلقة 12", youtubeId: "7K7Asa5Ke0g", series: "عمائم الإرهاب" },
   { id: 2128, title: "عمائم الإرهاب – الحلقة 13", youtubeId: "dxJGK6aAhB4", series: "عمائم الإرهاب" },
-].map((item) => ({ ...item, image: `/images/video-${item.id}.jpg`, date: "28 أغسطس 2024" }));
+].map((item) => ({ ...item, title: toArabicDigits(item.title), image: `/images/video-${item.id}.jpg`, date: toArabicDigits("28 أغسطس 2024") }));
 
 export const memberItems = [
-  { name: "الراصد", image: "/images/member-01.png" },
-  { name: "جمعية الآل والأصحاب", image: "/images/member-02.jpg" },
-  { name: "مجرة الأعمال الخيرية", image: "/images/member-03.jpg" },
-  { name: "مبرة الآل والأصحاب", image: "/images/member-04.jpg" },
-  { name: "البرهان", image: "/images/member-05.jpg" },
-  { name: "مركز التنوير للدراسات الإنسانية", image: "/images/member-06.jpg" },
+  { name: "الراصد", image: "/images/member-01.png", background: "#000" },
+  { name: "جمعية الآل والأصحاب", image: "/images/member-02.jpg", background: "#0d6904" },
+  { name: "مجرة الأعمال الخيرية", image: "/images/member-03.jpg", background: "#cd9862" },
+  { name: "مبرة الآل والأصحاب", image: "/images/member-04.jpg", background: "#f3f6f8" },
+  { name: "البرهان", image: "/images/member-05.jpg", background: "#fff" },
+  { name: "مركز التنوير للدراسات الإنسانية", image: "/images/member-06.jpg", background: "#fff" },
 ] as const;
 
 export const archivePages = {
